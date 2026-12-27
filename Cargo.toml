@@ -7,7 +7,7 @@ documentation = ""
 repository = "https://github.com/bpalermo/healthchecker"
 readme = "README.md"
 license = "unlicensed"
-edition = "2021"
+edition = "2024"
 keywords = ["distroless", "health", "check"]
 
 [[bin]]
@@ -19,10 +19,10 @@ name = "healthchecker"
 path = "src/lib.rs"
 
 [dependencies]
-clap = { version = "4", features = ["derive"]}
-hyper = { version = "0.14", features = ["full"] }
-tokio = { version = "1", features = ["full"] }
+clap = { version = "4.6.10", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
+ureq = { version = "3.6.0", default-features = false }
 
 [profile.release]
 opt-level = "z"
 lto = true
+strip = true

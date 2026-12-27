@@ -4,11 +4,9 @@
 
 case $TARGETARCH in
     "amd64")
-	echo "x86_64-unknown-linux-gnu" > /.platform
-	echo "" > /.compiler
+	echo "x86_64-unknown-linux-musl" > /.platform
 	;;
     "arm64")
-	echo "aarch64-unknown-linux-gnu" > /.platform
-	echo "gcc-aarch64-linux-gnu" > /.compiler
+	echo "aarch64-unknown-linux-musl" > /.platform
 	;;
 esac

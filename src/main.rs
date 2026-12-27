@@ -22,13 +22,10 @@ struct Arguments {
     timeout: u64,
 }
 
-#[tokio::main]
-async fn main() -> ! {
+fn main() -> ! {
     let args = Arguments::parse();
     let timeout = Duration::from_secs(args.timeout);
-    match healthchecker::health_check(args.host, args.port, args.path, args.http_code, timeout)
-        .await
-    {
+    match healthchecker::health_check(args.host, args.port, args.path, args.http_code, timeout) {
         Ok(_) => exit(0),
         Err(e) => {
             eprintln!("unhealthy: {e}");
