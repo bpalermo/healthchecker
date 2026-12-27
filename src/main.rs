@@ -1,5 +1,6 @@
 use clap::Parser;
 use std::process::exit;
+use std::time::Duration;
 
 #[derive(Parser, Default, Debug)]
 #[clap(author = "Bruno Palermo", version, about = "Minimal health checker")]
@@ -16,13 +17,22 @@ struct Arguments {
     #[clap(default_value = "200", long)]
     // http code to check
     http_code: u16,
+    #[clap(default_value = "3", long, value_parser = clap::value_parser!(u64).range(1..))]
+    // seconds to wait for the response
+    timeout: u64,
 }
 
 #[tokio::main]
 async fn main() -> ! {
     let args = Arguments::parse();
-    match healthchecker::health_check(args.host, args.port, args.path, args.http_code).await {
+    let timeout = Duration::from_secs(args.timeout);
+    match healthchecker::health_check(args.host, args.port, args.path, args.http_code, timeout)
+        .await
+    {
         Ok(_) => exit(0),
-        Err(_) => exit(1),
+        Err(e) => {
+            eprintln!("unhealthy: {e}");
+            exit(1)
+        }
     }
 }

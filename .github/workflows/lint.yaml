@@ -21,6 +21,9 @@ jobs:
         override: true
         components: rustfmt, clippy
     -
+      name: Test
+      run: cargo test --locked
+    -
       name: Clippy
       uses: actions-rs/clippy-check@v1
       with:

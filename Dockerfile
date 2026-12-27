@@ -19,4 +19,6 @@ RUN mkdir -p /app/target/release && \
 
 FROM --platform=$BUILDPLATFORM gcr.io/distroless/cc-debian11:nonroot
 COPY --from=build-env /app/target/release/healthchecker /usr/local/bin/
+# Path used up to v1.1.0
+COPY --from=build-env /app/target/release/healthchecker /
 ENTRYPOINT ["/usr/local/bin/healthchecker"]
